@@ -3,10 +3,79 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:MathApp"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Устный счёт по тригонометрии" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
 
+    <Grid>
+        <!-- ЭКРАН 1: МЕНЮ -->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Устный счёт: Тригонометрия" FontSize="40" FontWeight="Bold" Margin="0,0,0,40" HorizontalAlignment="Center" Foreground="Black"/>
+
+            <TextBlock Text="Выберите количество заданий:" FontSize="20" Margin="0,0,0,15" HorizontalAlignment="Center" Foreground="Black"/>
+
+            <ComboBox FontSize="20" Width="150" HorizontalAlignment="Center" SelectedIndex="0">
+                <ComboBoxItem Content="5"/>
+                <ComboBoxItem Content="6"/>
+                <ComboBoxItem Content="7"/>
+                <ComboBoxItem Content="8"/>
+            </ComboBox>
+
+            <Button Content="Начать тест" FontSize="20" Width="200" Height="50" Margin="0,40,0,0"/>
+        </StackPanel>
+
+        <!-- ЭКРАН 2: ТЕСТ (пока скрыт) -->
+        <Grid Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#F0F0F0" BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="20">
+                <TextBlock Text="Задание 1 из 5" FontSize="20" HorizontalAlignment="Center" FontWeight="Bold" Foreground="Black"/>
+            </Border>
+
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Найдите sin(30°)" FontSize="60" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,40" Foreground="Black"/>
+                <TextBox FontSize="30" Width="250" Height="60" HorizontalAlignment="Center" VerticalContentAlignment="Center" TextAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,40">
+                <Button Content="Назад" FontSize="18" Width="120" Height="40" Margin="10"/>
+                <Button Content="Далее" FontSize="18" Width="120" Height="40" Margin="10"/>
+                <Button Content="Завершить" FontSize="18" Width="120" Height="40" Margin="10"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ЭКРАН 3: РЕЗУЛЬТАТЫ (пока скрыт) -->
+        <Grid Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Результаты теста" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center" Margin="20" Foreground="Black"/>
+
+            <ListBox Grid.Row="1" Margin="40,0" BorderThickness="0">
+                <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5" Padding="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="Найдите sin(30°)" FontSize="20" VerticalAlignment="Center" Foreground="Black"/>
+                        <TextBlock Grid.Column="1" Text="Вы: 0.5" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="Black"/>
+                        <TextBlock Grid.Column="2" Text="Верно: 0.5" FontSize="20" Foreground="Green" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </ListBox>
+
+            <Button Grid.Row="2" Content="Вернуться в меню" FontSize="18" Width="200" Height="50" HorizontalAlignment="Center" Margin="20"/>
+        </Grid>
     </Grid>
 </Window>
