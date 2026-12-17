@@ -24,7 +24,7 @@
                        Margin="0,0,0,15"/>
 
             <!-- заголовок -->
-            <!--<TextBlock Text="Устный счёт по тригонометрии"-->
+            <TextBlock Text="Устный счёт по тригонометрии"
                        FontSize="34"
                        FontWeight="Bold"
                        HorizontalAlignment="Center"

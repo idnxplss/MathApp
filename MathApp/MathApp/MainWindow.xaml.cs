@@ -18,4 +18,14 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
+    private void StartButton_Click(object sender, RoutedEventArgs e)
+    {
+        var settings = new SettingsWindow();
+        settings.ShowDialog();
+    }
+
+    private void ExitButton_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
 }

@@ -2,6 +2,13 @@ using MathApp.Models;
 
 namespace MathApp.Services;
 
+
+//надо что-то делать с генерацией вопросов, 
+//потому что у меня одни и теже повторяются по несколько раз.
+//посмотри пж что-нибудь, а то меня вырубает уже
+
+
+
 public class QuestionGenerator
 {
     private readonly Random _rnd = new();
