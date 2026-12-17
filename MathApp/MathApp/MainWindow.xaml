@@ -1,12 +1,74 @@
 ﻿<Window x:Class="MathApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:MathApp"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Устный счёт по тригонометрии"
+        Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
 
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- основной контент по центру -->
+        <StackPanel Grid.Row="0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+
+            <!-- иконка/декоративный блок -->
+            <TextBlock Text="📐"
+                       FontSize="64"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,15"/>
+
+            <!-- заголовок -->
+            <!--<TextBlock Text="Устный счёт по тригонометрии"-->
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="Black"
+                       Margin="0,0,0,10"/>
+
+            <!-- подзаголовок -->
+            <TextBlock Text="Тренажёр для быстрой проверки знаний"
+                       FontSize="18"
+                       HorizontalAlignment="Center"
+                       Foreground="Gray"
+                       Margin="0,0,0,40"/>
+
+            <!-- кнопка Начать -->
+            <Button Content="Начать тест"
+                    FontSize="22"
+                    Width="320"
+                    Height="65"
+                    Background="#007ACC"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Margin="0,0,0,15"
+                    Click="StartButton_Click"/>
+
+            <!-- кнопка Выход -->
+            <Button Content="Выход"
+                    FontSize="18"
+                    Width="320"
+                    Height="50"
+                    Background="#F0F0F0"
+                    Foreground="Black"
+                    BorderThickness="1"
+                    BorderBrush="#CCCCCC"
+                    Cursor="Hand"
+                    Click="ExitButton_Click"/>
+        </StackPanel>
+
+        <!-- нижняя подпись -->
+        <TextBlock Grid.Row="1"
+                   Text="Выберите тип заданий и количество вопросов в настройках"
+                   FontSize="14"
+                   Foreground="Gray"
+                   HorizontalAlignment="Center"
+                   Margin="0,20,0,0"/>
     </Grid>
 </Window>
