@@ -1,9 +1,14 @@
-namespace MathApp.Models;
-
-public class Question
+namespace MathApp.Models
 {
-    public string Text { get; set; } = "";
-    public string[] Options { get; set; } = Array.Empty<string>();
-    public int CorrectIndex { get; set; }
-    public string Explanation { get; set; } = "";
+    public class Question
+    {
+        public string Text { get; set; }
+        public string Answer { get; set; }
+
+        public Question()
+        {
+            Text = "";
+            Answer = "";
+        }
+    }
 }
