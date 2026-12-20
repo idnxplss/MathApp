@@ -9,8 +9,7 @@ namespace MathApp.Services;
 //также надо сделать, возможность выбрать по каким именно темам собрать тест
 //сделай хотя бы шаблонный генератор в течение дня подправим его
 //очень жду ответа
-
-
+//очень очень
 public class QuestionGenerator
 {
     private readonly Random _rnd = new();
