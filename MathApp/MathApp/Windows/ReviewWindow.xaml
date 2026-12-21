@@ -11,15 +11,22 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock x:Name="QuestionText"
-                   Grid.Row="0"
-                   FontSize="64"
-                   FontWeight="Bold"
-                   TextWrapping="Wrap"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   TextAlignment="Center"
-                   Foreground="Black"/>
+        <StackPanel Grid.Row="0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+            <TextBlock x:Name="QuestionText"
+                       FontSize="64"
+                       FontWeight="Bold"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       Foreground="Black"/>
+
+            <Image x:Name="ReviewImage"
+                   MaxHeight="400"
+                   Margin="0,20,0,0"
+                   Stretch="Uniform"/>
+        </StackPanel>
 
         <Button Grid.Row="1"
                 Content="Вернуться к правильным ответам"

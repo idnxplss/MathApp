@@ -1,5 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Windows;
+using System.Windows.Media.Imaging;
 using MathApp.Models;
 using MathApp.Services;
 
@@ -41,6 +44,29 @@ public partial class QuestionWindow : Window
     {
         var q = _session.Questions[_session.CurrentIndex];
         QuestionText.Text = q.Text;
+
+        if (!string.IsNullOrEmpty(q.ImagePath))
+        {
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string fullPath = Path.Combine(baseDir, q.ImagePath.Replace('/', '\\'));
+
+            if (File.Exists(fullPath))
+            {
+                QuestionImage.Source = new BitmapImage(new Uri(fullPath, UriKind.Absolute));
+                QuestionImage.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                QuestionImage.Source = null;
+                QuestionImage.Visibility = Visibility.Collapsed;
+            }
+        }
+        else
+        {
+            QuestionImage.Source = null;
+            QuestionImage.Visibility = Visibility.Collapsed;
+        }
+
         ProgressText.Text = $"Вопрос {_session.CurrentIndex + 1} из {_session.Questions.Count}";
     }
 

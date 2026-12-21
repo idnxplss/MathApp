@@ -1,31 +1,43 @@
-﻿using MathApp.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
+using System.IO;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using MathApp.Models;
 
-namespace MathApp
+namespace MathApp;
+
+public partial class ReviewWindow : Window
 {
-    public partial class ReviewWindow : Window
+    public ReviewWindow(Question question)
     {
-        public ReviewWindow(Question question)
-        {
-            InitializeComponent();
-            QuestionText.Text = question.Text;
-        }
+        InitializeComponent();
+        QuestionText.Text = question.Text;
 
-        private void BackToAnswers_Click(object sender, RoutedEventArgs e)
+        if (!string.IsNullOrEmpty(question.ImagePath))
         {
-            Close();
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string fullPath = Path.Combine(baseDir, question.ImagePath.Replace('/', '\\'));
+
+            if (File.Exists(fullPath))
+            {
+                ReviewImage.Source = new BitmapImage(new Uri(fullPath, UriKind.Absolute));
+                ReviewImage.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                ReviewImage.Source = null;
+                ReviewImage.Visibility = Visibility.Collapsed;
+            }
         }
+        else
+        {
+            ReviewImage.Source = null;
+            ReviewImage.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void BackToAnswers_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
     }
 }
