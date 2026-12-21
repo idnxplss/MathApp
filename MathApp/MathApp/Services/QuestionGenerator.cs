@@ -21,7 +21,7 @@ namespace MathApp.Services
 
         private void LoadDatabase()
         {
-            string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "questions.txt");
+            string filePath = Directory.GetCurrentDirectory() + "\\questions.txt";
 
             if (!File.Exists(filePath))
             {
