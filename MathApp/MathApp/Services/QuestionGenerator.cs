@@ -45,11 +45,12 @@ namespace MathApp.Services
                 string topic = parts[0].Trim();
                 string text = parts[1].Trim();
                 string answer = parts[2].Trim();
+                string imagePath = parts.Length >= 4 ? parts[3].Trim() : "";
 
                 if (!_database.ContainsKey(topic))
                     _database[topic] = new List<Question>();
 
-                _database[topic].Add(new Question { Text = text, Answer = answer });
+                _database[topic].Add(new Question { Text = text, Answer = answer, ImagePath = imagePath });
             }
         }
 
