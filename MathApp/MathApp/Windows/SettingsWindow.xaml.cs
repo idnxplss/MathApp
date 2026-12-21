@@ -11,12 +11,11 @@ public partial class SettingsWindow : Window
     }
 
     private void StartTest_Click(object sender, RoutedEventArgs e)
-    { 
+    {
         string type = ((ComboBoxItem)TypeCombo.SelectedItem).Content.ToString()!;
         int count = int.Parse(((ComboBoxItem)CountCombo.SelectedItem).Content.ToString()!);
-        
-        var questionWindow = new QuestionWindow(type, count);
 
+        var questionWindow = new QuestionWindow(type, count);
         questionWindow.Show();
         this.Close();
     }
