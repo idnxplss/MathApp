@@ -12,18 +12,15 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- основной контент по центру -->
         <StackPanel Grid.Row="0"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center">
 
-            <!-- иконка/декоративный блок -->
             <TextBlock Text="📐"
                        FontSize="64"
                        HorizontalAlignment="Center"
                        Margin="0,0,0,15"/>
 
-            <!-- заголовок -->
             <TextBlock Text="Устный счёт по тригонометрии"
                        FontSize="34"
                        FontWeight="Bold"
@@ -31,14 +28,12 @@
                        Foreground="Black"
                        Margin="0,0,0,10"/>
 
-            <!-- подзаголовок -->
             <TextBlock Text="Тренажёр для быстрой проверки знаний"
                        FontSize="18"
                        HorizontalAlignment="Center"
                        Foreground="Gray"
                        Margin="0,0,0,40"/>
 
-            <!-- кнопка Начать -->
             <Button Content="Начать тест"
                     FontSize="22"
                     Width="320"
@@ -50,7 +45,18 @@
                     Margin="0,0,0,15"
                     Click="StartButton_Click"/>
 
-            <!-- кнопка Выход -->
+            <Button Content="Настроить тест"
+                    FontSize="20"
+                    Width="320"
+                    Height="55"
+                    Background="#F0F0F0"
+                    Foreground="Black"
+                    BorderThickness="1"
+                    BorderBrush="#CCCCCC"
+                    Cursor="Hand"
+                    Margin="0,0,0,15"
+                    Click="SettingsButton_Click"/>
+
             <Button Content="Выход"
                     FontSize="18"
                     Width="320"
@@ -63,9 +69,8 @@
                     Click="ExitButton_Click"/>
         </StackPanel>
 
-        <!-- нижняя подпись -->
         <TextBlock Grid.Row="1"
-                   Text="Выберите тип заданий и количество вопросов в настройках"
+                   Text="Сначала настройте тест, затем нажмите «Начать тест»"
                    FontSize="14"
                    Foreground="Gray"
                    HorizontalAlignment="Center"
