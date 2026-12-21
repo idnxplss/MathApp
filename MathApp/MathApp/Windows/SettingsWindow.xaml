@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Настройки теста"
         Height="500" Width="600"
-        WindowStartupLocation="CenterOwner"
+        WindowStartupLocation="CenterScreen"
         Background="White">
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -20,7 +20,22 @@
                  Grid.Row="1"
                  FontSize="16"
                  BorderBrush="LightGray"
-                 Margin="0,0,0,20"/>
+                 Margin="0,0,0,20">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Focusable" Value="False"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <ContentPresenter/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
 
         <TextBlock Grid.Row="2" Text="Количество вопросов:" FontSize="16" Margin="0,0,0,10" Foreground="Black"/>
 
@@ -36,10 +51,10 @@
         </ComboBox>
 
         <Button Grid.Row="4"
-                Content="Поехали!"
+                Content="Сохранить"
                 FontSize="18"
                 Height="50"
                 VerticalAlignment="Bottom"
-                Click="StartTest_Click"/>
+                Click="SaveSettings_Click"/>
     </Grid>
 </Window>

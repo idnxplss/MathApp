@@ -1,50 +1,70 @@
-﻿using System.Collections.Generic;
+﻿using MathApp.Models;
+using MathApp.Services;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using MathApp.Services;
 
-namespace MathApp;
-
-public partial class SettingsWindow : Window
+namespace MathApp
 {
-    private readonly QuestionGenerator _generator = new();
-
-    public SettingsWindow()
+    public partial class SettingsWindow : Window
     {
-        InitializeComponent();
+        private QuestionGenerator _generator;
 
-        foreach (var topic in _generator.GetTopics())
+        public SettingsWindow()
         {
-            var cb = new CheckBox
+            InitializeComponent();
+            _generator = new QuestionGenerator();
+
+            List<string> topics = _generator.GetTopics();
+            foreach (string topic in topics)
             {
-                Content = topic,
-                FontSize = 16,
-                Margin = new Thickness(5, 3, 5, 3)
-            };
-            TopicsList.Items.Add(cb);
+                CheckBox cb = new CheckBox();
+                cb.FontSize = 16;
+                cb.Margin = new Thickness(5, 3, 5, 3);
+
+                TextBlock tb = new TextBlock();
+                tb.Text = topic;
+                tb.IsHitTestVisible = false;
+                cb.Content = tb;
+
+                if (TestSettings.SelectedTopics.Contains(topic))
+                    cb.IsChecked = true;
+
+                TopicsList.Items.Add(cb);
+            }
+
+            if (TestSettings.QuestionCount >= 5 && TestSettings.QuestionCount <= 8)
+                CountCombo.SelectedIndex = TestSettings.QuestionCount - 5;
         }
-    }
 
-    private void StartTest_Click(object sender, RoutedEventArgs e)
-    {
-        var selectedTopics = new List<string>();
-
-        foreach (var item in TopicsList.Items)
+        private void SaveSettings_Click(object sender, RoutedEventArgs e)
         {
-            if (item is CheckBox cb && cb.IsChecked == true)
-                selectedTopics.Add(cb.Content.ToString()!);
+            List<string> selectedTopics = new List<string>();
+
+            foreach (object item in TopicsList.Items)
+            {
+                CheckBox cb = item as CheckBox;
+                if (cb != null && cb.IsChecked == true)
+                {
+                    TextBlock tb = cb.Content as TextBlock;
+                    if (tb != null)
+                        selectedTopics.Add(tb.Text);
+                }
+            }
+
+            if (selectedTopics.Count == 0)
+            {
+                MessageBox.Show("Выберите хотя бы одну тему!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            ComboBoxItem selectedItem = CountCombo.SelectedItem as ComboBoxItem;
+            int count = int.Parse(selectedItem.Content.ToString());
+
+            TestSettings.SelectedTopics = selectedTopics;
+            TestSettings.QuestionCount = count;
+
+            Close();
         }
-
-        if (selectedTopics.Count == 0)
-        {
-            MessageBox.Show("Выберите хотя бы одну тему!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
-            return;
-        }
-
-        int count = int.Parse(((ComboBoxItem)CountCombo.SelectedItem).Content.ToString()!);
-
-        var qWindow = new QuestionWindow(selectedTopics, count);
-        qWindow.Show();
-        Close();
     }
 }
