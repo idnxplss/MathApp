@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using MathApp.Models;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,23 +10,37 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MathApp;
-
-public partial class MainWindow : Window
+namespace MathApp
 {
-    public MainWindow()
+    public partial class MainWindow : Window
     {
-        InitializeComponent();
-    }
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
 
-    private void StartButton_Click(object sender, RoutedEventArgs e)
-    {
-        var settings = new SettingsWindow();
-        settings.ShowDialog();
-    }
+        private void SettingsButton_Click(object sender, RoutedEventArgs e)
+        {
+            SettingsWindow settings = new SettingsWindow();
+            settings.ShowDialog();
+        }
 
-    private void ExitButton_Click(object sender, RoutedEventArgs e)
-    {
-        Close();
+        private void StartButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (TestSettings.SelectedTopics.Count == 0)
+            {
+                MessageBox.Show("Сначала настройте тест: выберите хотя бы одну тему.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            QuestionWindow qWindow = new QuestionWindow(TestSettings.SelectedTopics, TestSettings.QuestionCount);
+            qWindow.Show();
+            Close();
+        }
+
+        private void ExitButton_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }
