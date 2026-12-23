@@ -62,6 +62,7 @@
                         <TextBlock Grid.Column="1"
                                    Text="{Binding Answer}"
                                    FontSize="20"
+                                   TextWrapping="Wrap"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"
