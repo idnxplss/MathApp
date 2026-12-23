@@ -9,6 +9,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\app.ico" />
+    <None Remove="Images\results.ico" />
+    <None Remove="Images\settings.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\settings.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\app.ico" />
+    <Resource Include="Images\results.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="Images\circle1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
