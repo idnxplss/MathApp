@@ -7,11 +7,9 @@ using MathApp.Models;
 
 namespace MathApp.Services
 {
-    internal class IDataReader
+
+    public interface IDataReader
     {
-        public interface IDataReader
-        {
-            Dictionary<string, List<QuestionGenerator>> ReadQuestions();
-        }
+        Dictionary<string, List<Question>> ReadQuestions();
     }
 }

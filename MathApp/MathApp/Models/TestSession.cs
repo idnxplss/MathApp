@@ -1,11 +1,16 @@
 using System.Collections.Generic;
 
-namespace MathApp.Models;
-
-public class TestSession
+namespace MathApp.Models
 {
-    public List<Question> Questions { get; set; } = new();
-    public int CurrentIndex { get; set; } = 0;
+    public class TestSession
+    {
+        public List<Question> Questions { get; set; }
+        public int CurrentIndex { get; set; }
 
-    public TestSession(int count) { }
+        public TestSession()
+        {
+            Questions = new List<Question>();
+            CurrentIndex = 0;
+        }
+    }
 }

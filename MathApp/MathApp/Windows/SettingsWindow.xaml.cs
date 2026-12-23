@@ -13,7 +13,11 @@ namespace MathApp
         public SettingsWindow()
         {
             InitializeComponent();
-            _generator = new QuestionGenerator();
+
+           
+            string path = AppDomain.CurrentDomain.BaseDirectory + "questions.txt";
+            IDataReader reader = new FileDataReader(path);
+            _generator = new QuestionGenerator(reader);
 
             List<string> topics = _generator.GetTopics();
             foreach (string topic in topics)
