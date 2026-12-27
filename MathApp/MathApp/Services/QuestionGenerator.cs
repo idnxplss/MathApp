@@ -1,4 +1,4 @@
-using MathApp.Models;
+﻿using MathApp.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -38,15 +38,12 @@ namespace MathApp.Services
                 }
             }
 
-            if (pool.Count == 0)
-            {
-                foreach (List<Question> list in _database.Values)
-                {
-                    pool.AddRange(list);
-                }
-            }
+            if (pool.Count < count)
+                throw new InvalidDataException(
+                    $"В выбранных темах доступно заданий: {pool.Count}, требуется: {count}.\n" +
+                    "Откройте настройки и выберите больше тем или меньше заданий. Можно также добавить задания в questions.txt. После добавления, перезапустите программу");
 
-            return pool.OrderBy(x => _rnd.Next()).Take(Math.Min(count, pool.Count)).ToList();
+            return pool.OrderBy(x => _rnd.Next()).Take(count).ToList();
         }
     }
 }

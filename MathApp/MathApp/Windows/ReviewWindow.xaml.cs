@@ -13,27 +13,8 @@ public partial class ReviewWindow : Window
         InitializeComponent();
         QuestionText.Text = question.Text;
 
-        if (!string.IsNullOrEmpty(question.ImagePath))
-        {
-            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-            string fullPath = Path.Combine(baseDir, question.ImagePath.Replace('/', '\\'));
-
-            if (File.Exists(fullPath))
-            {
-                ReviewImage.Source = new BitmapImage(new Uri(fullPath, UriKind.Absolute));
-                ReviewImage.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                ReviewImage.Source = null;
-                ReviewImage.Visibility = Visibility.Collapsed;
-            }
-        }
-        else
-        {
-            ReviewImage.Source = null;
-            ReviewImage.Visibility = Visibility.Collapsed;
-        }
+        ReviewImage.Source = question.Image;
+        ReviewImage.Visibility = question.Image == null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void BackToAnswers_Click(object sender, RoutedEventArgs e)
